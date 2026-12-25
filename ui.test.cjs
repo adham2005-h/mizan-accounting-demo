@@ -20,7 +20,7 @@ vm.runInContext(fs.readFileSync(__dirname+'/inventory-ui.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync(__dirname+'/app.js','utf8'),ctx);
 const click=(action,id,extra={})=>listeners.click({target:{closest:()=>({disabled:false,dataset:{action,id,...extra}})}});
 const change=(control,value)=>listeners.change({target:{dataset:{control},value}});
-const submit=(id,values)=>listeners.submit({preventDefault(){},target:{id,values}});
+const submit=(id,values)=>listeners.submit({preventDefault(){},target:{id:{value:'hidden-record-id'},values,getAttribute:key=>key==='id'?id:null}});
 const html=()=>nodes['#app'].innerHTML;
 assert.match(html(),/نظرة عامة/);assert.equal(document.documentElement.dir,'rtl');
 change('role','owner');click('navigate','platform');assert.match(html(),/أفق للتجارة/);assert.match(html(),/مدار للخدمات/);
